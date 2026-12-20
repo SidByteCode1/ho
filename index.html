@@ -2,99 +2,450 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Little Message</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Universe of Love ❤️</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap');
 
-        body {
-            background: black;
-            color: white;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-family: Arial, sans-serif;
-            text-align: center;
-            padding: 25px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        #message {
-            font-size: 22px;
-            line-height: 1.6;
-            opacity: 0;
-            transition: opacity 0.8s ease;
-        }
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #27001e, #8e0756, #d52b85);
+    color: white;
+}
 
-        #message.show {
-            opacity: 1;
-        }
-    </style>
+/* Opening screen */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    background: radial-gradient(circle, #9c1765, #310020 75%);
+    transition: opacity 1.5s, transform 1.5s;
+}
+
+.intro.hide {
+    opacity: 0;
+    transform: scale(1.2);
+    pointer-events: none;
+}
+
+.small {
+    color: #ffc3e0;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 8vw, 65px);
+    text-shadow: 0 0 30px #ff6db5;
+}
+
+.big-heart {
+    font-size: 85px;
+    margin: 20px;
+    animation: heartbeat 1.2s infinite;
+}
+
+.intro p {
+    color: #ffe0ef;
+    margin: 10px 0 30px;
+}
+
+button {
+    border: 1px solid #ffc2df;
+    background: linear-gradient(120deg, #ff4d9d, #b81775);
+    color: white;
+    padding: 16px 35px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 30px #ff4d9d80;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #ff8dc4;
+}
+
+/* Love screen */
+
+.love-screen {
+    display: none;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    background: radial-gradient(ellipse at center, #b21c71, #4a0034 85%);
+}
+
+.love-screen.active {
+    display: flex;
+}
+
+.heading {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 5vw, 42px);
+    color: #fff0f7;
+    text-shadow: 0 0 25px #ff8ec5;
+    z-index: 2;
+    padding: 0 15px;
+}
+
+.subheading {
+    text-align: center;
+    color: #ffc5e0;
+    font-size: 11px;
+    letter-spacing: 3px;
+    z-index: 2;
+}
+
+/* Lyrics section */
+
+.lyrics-container {
+    width: 100%;
+    min-height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2;
+}
+
+.lyric {
+    position: absolute;
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(21px, 4vw, 36px);
+    line-height: 1.6;
+    color: #fff5fa;
+    text-shadow: 0 0 20px #ff75b9;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.lyric.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lyric.final {
+    color: #ffd1e8;
+    font-size: clamp(27px, 5vw, 43px);
+    text-shadow: 0 0 30px #ff4d9d;
+}
+
+.footer {
+    text-align: center;
+    color: #ffd6e9;
+    font-size: 12px;
+    letter-spacing: 2px;
+    z-index: 2;
+    padding: 0 10px;
+}
+
+/* Floating hearts */
+
+.floating {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp linear infinite;
+    pointer-events: none;
+    opacity: .7;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: .8;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+@media(max-width:600px) {
+    .love-screen {
+        gap: 20px;
+    }
+
+    .heading {
+        font-size: 29px;
+    }
+
+    .lyrics-container {
+        min-height: 190px;
+    }
+
+    .lyric {
+        font-size: 23px;
+        line-height: 1.7;
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-    <div id="message"></div>
+<!-- Opening Screen -->
 
-    <script>
+<div class="intro" id="intro">
 
-        // GENERATOR
-        function* messageStream(messages) {
-            for (let msg of messages) {
-                yield msg;
-            }
+    <div class="small">A SPECIAL MESSAGE FOR YOU</div>
+
+    <h1>A Little Universe<br>of Love</h1>
+
+    <div class="big-heart">❤️‍🩹</div>
+
+    <p>Someone has something to tell you...</p>
+
+    <button onclick="openHeart()">
+        Open My Heart ♡
+    </button>
+
+</div>
+
+
+<!-- Love Screen -->
+
+<div class="love-screen" id="loveScreen">
+
+    <div class="heading">
+        사랑해, My Favourite Person 💗
+    </div>
+
+    <div class="subheading">
+        INFINITE LOVE • ENDLESS HAPPINESS
+    </div>
+
+    <div class="lyrics-container">
+        <div class="lyric" id="lyricText"></div>
+    </div>
+
+    <div class="footer" id="footer">
+        MADE WITH LOVE, JUST FOR YOU ♾️
+    </div>
+
+</div>
+
+
+<script>
+
+// Complete lyrics sequence
+
+const lyrics = [
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am home again", time: 5000 },
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am whole again", time: 5000 },
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am young again", time: 5000 },
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am fun again", time: 5000 },
+
+    { text: "However far away I will always love you", time: 5500 },
+
+    { text: "However long I stay I will always love you", time: 5500 },
+
+    { text: "Whatever words I say I will always love you", time: 5500 },
+
+    { text: "I will always love you", time: 6000 },
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am free again", time: 5000 },
+
+    { text: "Whenever I'm alone with you", time: 4500 },
+
+    { text: "You make me feel like I am clean again", time: 5000 },
+
+    { text: "However far away I will always love you", time: 5500 },
+
+    { text: "However long I stay I will always love you", time: 5500 },
+
+    { text: "Whatever words I say I will always love you", time: 5500 },
+
+    { text: "I will always love you", time: 6000 },
+
+    { text: "However far away I will always love you", time: 5500 },
+
+    { text: "However long I stay I will always love you", time: 5500 },
+
+    { text: "Whatever words I say I will always love you", time: 6000 },
+
+    { text: "I'll always love you", time: 5000 },
+
+    { text: "I'll always love you", time: 5000 },
+
+    { text: "'Cause I love you", time: 5500 },
+
+    { text: "Love, love, love...", time: 7000, final: true }
+
+];
+
+
+const lyricElement = document.getElementById("lyricText");
+
+let currentIndex = 0;
+let started = false;
+
+
+// Opening the heart
+
+function openHeart() {
+
+    if (started) return;
+
+    started = true;
+
+    document.getElementById("intro").classList.add("hide");
+
+    document.getElementById("loveScreen").classList.add("active");
+
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+
+    createHearts();
+
+    setTimeout(() => {
+        showNextLyric();
+    }, 1500);
+
+}
+
+
+// Display lyrics one by one
+
+function showNextLyric() {
+
+    if (currentIndex >= lyrics.length) {
+
+        lyricElement.textContent = "Forever & Always... ♾️❤️";
+
+        lyricElement.classList.add("final", "show");
+
+        document.getElementById("footer").textContent =
+            "YOU WILL ALWAYS HAVE MY HEART ❤️";
+
+        return;
+    }
+
+    const current = lyrics[currentIndex];
+
+    lyricElement.classList.remove("show", "final");
+
+    setTimeout(() => {
+
+        lyricElement.textContent = current.text;
+
+        if (current.final) {
+            lyricElement.classList.add("final");
         }
 
-        // TIMER WRAPPER
-        function withTimer(delay = 2000) {
-            return function(func) {
-                return async function() {
+        lyricElement.classList.add("show");
 
-                    for (let msg of func()) {
-                        const screen = document.getElementById("message");
+        setTimeout(() => {
 
-                        screen.classList.remove("show");
+            lyricElement.classList.remove("show");
 
-                        await new Promise(resolve =>
-                            setTimeout(resolve, 800)
-                        );
+            setTimeout(() => {
 
-                        screen.innerText = msg;
-                        screen.classList.add("show");
+                currentIndex++;
 
-                        await new Promise(resolve =>
-                            setTimeout(resolve, delay)
-                        );
-                    }
-                };
-            };
-        }
+                showNextLyric();
 
-        // MAIN FUNCTION
-        function* showMessages() {
+            }, 1200);
 
-            const myMessages = [
-                "Reach home safely and text me once you're there. ❤️",
-                "Have some water.",
-                "Go meet everyone.",
-                "Freshen up and eat something nice.",
-                "And yes, don't forget to take care of yourself. 🤍"
-            ];
+        }, current.time);
 
-            yield* messageStream(myMessages);
-        }
+    }, 1200);
 
-        // RUN
-        const start = withTimer(2000)(showMessages);
-        start();
+}
 
-    </script>
+
+// Floating hearts and emojis
+
+function createHearts() {
+
+    const emojis = [
+        "❤️", "💖", "💜", "🩷",
+        "🫶🏻", "😘", "🫂", "❤️‍🩹"
+    ];
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "floating";
+
+        heart.textContent = emojis[
+            Math.floor(Math.random() * emojis.length)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize =
+            (18 + Math.random() * 20) + "px";
+
+        heart.style.animationDuration =
+            (5 + Math.random() * 5) + "s";
+
+        document.getElementById("loveScreen").appendChild(heart);
+
+        setTimeout(() => heart.remove(), 11000);
+
+    }, 500);
+
+}
+
+</script>
 
 </body>
 </html>
